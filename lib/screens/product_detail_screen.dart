@@ -10,19 +10,32 @@ class ProductDetailScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text(product.title)),
-      body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            if (product.images.isNotEmpty)
-              Image.network(product.images.first, height: 200, fit: BoxFit.cover),
-            SizedBox(height: 12),
-            Text(product.title, style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
-            Text("\$${product.price}", style: TextStyle(fontSize: 18, color: Colors.green)),
-            SizedBox(height: 12),
-            Text(product.description),
-          ],
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (product.images.isNotEmpty)
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(16),
+                  child: Image.network(product.images.first, height: 220, width: double.infinity, fit: BoxFit.cover),
+                ),
+              const SizedBox(height: 20),
+              Text(product.title, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
+              const SizedBox(height: 8),
+              Text("\$${product.price}", style: const TextStyle(fontSize: 20, color: Colors.teal, fontWeight: FontWeight.bold)),
+              const SizedBox(height: 12),
+              Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: Colors.teal.withOpacity(0.07),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Text(product.description, style: const TextStyle(fontSize: 16)),
+              ),
+            ],
+          ),
         ),
       ),
     );

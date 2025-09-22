@@ -10,7 +10,7 @@ class ApiService {
     final res = await http.get(Uri.parse('$_base/products'));
     if (res.statusCode == 200) {
       final data = json.decode(res.body);
-      final products = data['products'] as List;
+      final products = data['products'] as List; 
       return products.map((p) => Product.fromJson(p)).toList();
     } else {
       throw Exception('Failed to load products');
